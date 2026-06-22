@@ -35,9 +35,15 @@ flowchart TD
         AD --> AF[[Change Details]]
     end
 
-    subgraph details [Change Details]
-        BA[[Change Details]] --> BB
+    subgraph change_details [Change Details]
+        BA([Start]) --> BB
         BB{What does the user want to change?} --> |Email| BC[/Email change field/]
         BB --> |Password| BD[/Password change field/]
         BB --> |Username?| BE[/Username change field/]
+    end
+
+    subgraph sign_out [Sign Out]
+        CA([Start]) --> CB
+        CB[Remove access to all signed-in features] --> CC
+        CC[Display page for signed-out user]
     end
